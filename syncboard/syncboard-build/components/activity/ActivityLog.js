@@ -3,10 +3,6 @@ import { useEffect, useRef } from "react";
 import { UserAvatar } from "@/components/ui/avatar";
 import { formatActivityTime } from "@/lib/utils";
 
-/**
- * ActivityLog — side panel showing last 50 board events in real-time.
- * Entries slide in from the right via CSS animation.
- */
 export function ActivityLog({ entries = [] }) {
   const bottomRef = useRef(null);
 
