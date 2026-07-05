@@ -3,24 +3,6 @@ import { auth } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import Card from "@/models/Card";
 
-/**
- * PATCH /api/cards/:cardId/move
- *
- * The most important endpoint in SyncBoard — handles the drag-and-drop write.
- *
- * ─── Race Condition Prevention ────────────────────────────────────────────
- *
- * Problem: User A and User B both drag card X at the same moment.
- *   - Both read card X with version: 5
- *   - Both compute a new position
- *   - A's write arrives first → version bumped to 6
- *   - B's write arrives → it sends version: 5, but DB now has version: 6
- *   - findOneAndUpdate({ _id, version: 5 }) finds NOTHING → returns null
- *   - We return 409 Conflict
- *   - B's client reverts the card to its original position (optimistic revert)
- *
- * This is Optimistic Concurrency Control — no locks, no blocking.The "loser" of the race simply retries or reverts, the winner's state wins.
- */
 export async function PATCH(request, { params }) {
   const session = await auth();
   if (!session?.user?.id) {
@@ -56,12 +38,10 @@ export async function PATCH(request, { params }) {
   ).lean();
 
   if (!updated) {
-    // Either card doesn't exist OR version mismatch (race condition lost)
     const exists = await Card.exists({ _id: cardId });
     if (!exists) {
       return NextResponse.json({ error: "Card not found" }, { status: 404 });
     }
-    // Version mismatch — another user moved this card first
     return NextResponse.json(
       { error: "Version conflict — card was moved by another user" },
       { status: 409 }

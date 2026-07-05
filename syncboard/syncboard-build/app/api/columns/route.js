@@ -26,6 +26,7 @@ export async function POST(request) {
     return NextResponse.json({ error: "Board not found" }, { status: 404 });
   }
 
+  // Position: place after the last existing column
   const last = await Column.findOne({ boardId }).sort({ position: -1 }).lean();
   const position = (last?.position ?? 0) + 1000;
 

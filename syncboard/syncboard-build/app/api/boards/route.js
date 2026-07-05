@@ -4,11 +4,6 @@ import { connectDB } from "@/lib/db";
 import Board from "@/models/Board";
 import Column from "@/models/Column";
 
-/**
- * GET /api/boards — list all boards the current user owns or is a member of
- * POST /api/boards — create a new board with default columns
- */
-
 export async function GET() {
   const session = await auth();
   if (!session?.user?.id) {
@@ -42,7 +37,6 @@ export async function POST(request) {
 
   await connectDB();
 
-  // Create board
   const board = await Board.create({
     name: name.trim(),
     ownerId: session.user.id,

@@ -18,7 +18,6 @@ export async function POST(request) {
 
   await connectDB();
 
-  // Verify user has access to this board
   const board = await Board.findOne({
     _id: boardId,
     $or: [{ ownerId: session.user.id }, { members: session.user.id }],

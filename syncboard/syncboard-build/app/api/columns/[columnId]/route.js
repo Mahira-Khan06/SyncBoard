@@ -52,7 +52,6 @@ export async function DELETE(request, { params }) {
     return NextResponse.json({ error: "Column not found" }, { status: 404 });
   }
 
-  // Cascade: delete all cards in this column
   await Card.deleteMany({ columnId });
 
   return NextResponse.json({ success: true });

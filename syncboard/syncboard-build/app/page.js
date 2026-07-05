@@ -1,25 +1,45 @@
 import Link from "next/link";
+import { auth } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
-export default function Home() {
+export default async function Home() {
+  const session = await auth();
+  if (session?.user) redirect("/dashboard");
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-8"
-      style={{ background: "radial-gradient(ellipse at 60% 20%, hsl(263 70% 10%) 0%, hsl(224 71% 4%) 70%)" }}>
-
+    <main
+      className="flex min-h-screen flex-col items-center justify-center p-8"
+      style={{
+        background:
+          "radial-gradient(ellipse at 60% 20%, hsl(263 70% 10%) 0%, hsl(224 71% 4%) 70%)",
+      }}
+    >
       <div className="w-full max-w-md space-y-8 text-center">
-        {/* Logo */}
+        {/* Live badge */}
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs
-            border border-violet-500/30 bg-violet-500/10 text-violet-300">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse inline-block" />
+          <div
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs border"
+            style={{
+              borderColor: "hsl(263 70% 50% / 0.3)",
+              background: "hsl(263 70% 50% / 0.1)",
+              color: "hsl(263 70% 75%)",
+            }}
+          >
+            <span
+              className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse inline-block"
+            />
             Live collaboration enabled
           </div>
-          <h1 className="text-6xl font-bold tracking-tight"
-            style={{ color: "hsl(213 31% 91%)" }}>
+
+          <h1 className="text-6xl font-bold tracking-tight" style={{ color: "hsl(213 31% 91%)" }}>
             Sync<span style={{ color: "hsl(263 70% 65%)" }}>Board</span>
           </h1>
-          <p style={{ color: "hsl(215 16% 57%)" }} className="text-base leading-relaxed">
-            Real-time Kanban where every drag, edit, and move is
-            broadcast to your whole team — instantly.
+          <p
+            className="text-base leading-relaxed"
+            style={{ color: "hsl(215 16% 57%)" }}
+          >
+            Real-time Kanban where every drag, edit, and move is broadcast to
+            your whole team — instantly.
           </p>
         </div>
 
@@ -32,42 +52,53 @@ export default function Home() {
             "WIP limits",
             "Activity log",
           ].map((f) => (
-            <span key={f} className="px-3 py-1 rounded-full text-xs"
+            <span
+              key={f}
+              className="px-3 py-1 rounded-full text-xs"
               style={{
                 background: "hsl(222 47% 11%)",
                 color: "hsl(215 16% 57%)",
                 border: "1px solid hsl(216 34% 17%)",
-              }}>
+              }}
+            >
               {f}
             </span>
           ))}
         </div>
 
         {/* Auth card */}
-        <div className="rounded-xl p-6 space-y-3"
+        <div
+          className="rounded-xl p-6 space-y-3"
           style={{
             background: "hsl(224 71% 6%)",
             border: "1px solid hsl(216 34% 17%)",
-          }}>
+          }}
+        >
           <p className="text-sm" style={{ color: "hsl(215 16% 57%)" }}>
             Sign in to access your boards
           </p>
-          <Link href="/api/auth/signin/github"
-            className="flex items-center justify-center gap-3 w-full px-4 py-2.5 rounded-lg text-sm font-medium transition-all"
+
+          <Link
+            href="/api/auth/signin/github"
+            className="flex items-center justify-center gap-3 w-full px-4 py-2.5 rounded-lg text-sm font-medium transition-opacity hover:opacity-90"
             style={{
               background: "hsl(213 31% 91%)",
               color: "hsl(224 71% 4%)",
-            }}>
+            }}
+          >
             <GithubIcon />
             Continue with GitHub
           </Link>
-          <Link href="/api/auth/signin/google"
-            className="flex items-center justify-center gap-3 w-full px-4 py-2.5 rounded-lg text-sm font-medium transition-all"
+
+          <Link
+            href="/api/auth/signin/google"
+            className="flex items-center justify-center gap-3 w-full px-4 py-2.5 rounded-lg text-sm font-medium transition-opacity hover:opacity-90"
             style={{
               background: "hsl(222 47% 11%)",
               color: "hsl(213 31% 91%)",
               border: "1px solid hsl(216 34% 17%)",
-            }}>
+            }}
+          >
             <GoogleIcon />
             Continue with Google
           </Link>
@@ -92,10 +123,10 @@ function GithubIcon() {
 function GoogleIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24">
-      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
     </svg>
   );
 }
