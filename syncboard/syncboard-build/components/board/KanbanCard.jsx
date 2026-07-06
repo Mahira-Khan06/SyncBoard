@@ -9,15 +9,6 @@ import { Badge } from "@/components/ui/badge";
 import { UserAvatar } from "@/components/ui/avatar";
 import { GripVertical, Pencil } from "lucide-react";
 
-/**
- * KanbanCard — a single draggable task card.
- *
- * Key behaviours:
- *  - Calls lockCard / unlockCard via PresenceContext on drag start/end
- *  - Shows LockOverlay when another user has locked this card
- *  - Double-click enters inline edit mode
- *  - Accepts `snapBack` prop to trigger the CSS snap-back animation on revert
- */
 export function KanbanCard({ card, currentUserId, onUpdate, snapBack = false }) {
   const { lockedCards, lockCard, unlockCard } = usePresence();
   const [editing, setEditing] = useState(false);
@@ -48,9 +39,6 @@ export function KanbanCard({ card, currentUserId, onUpdate, snapBack = false }) 
   function handleDragStart() {
     lockCard(card._id);
   }
-
-  // Note: actual unlock happens in the board-level onDragEnd handler
-  // so the lock persists through the full drag operation.
 
   function handleDoubleClick() {
     if (isLockedByOther) return;
@@ -88,7 +76,7 @@ export function KanbanCard({ card, currentUserId, onUpdate, snapBack = false }) 
       )}
       {...(isLockedByOther ? {} : { ...attributes, ...listeners })}
       onDoubleClick={handleDoubleClick}
-      // Fire lockCard on pointer down so it broadcasts before dnd-kit takes over
+
       onPointerDown={() => { if (!isLockedByOther && !editing) lockCard(card._id); }}
       onPointerUp={() => { if (!isDragging) unlockCard(card._id); }}
       style={{
