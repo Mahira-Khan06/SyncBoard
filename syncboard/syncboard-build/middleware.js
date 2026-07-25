@@ -1,17 +1,20 @@
-import { auth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
-export default auth((req) => {
-  const isLoggedIn = !!req.auth;
-  const isBoardRoute = req.nextUrl.pathname.startsWith("/board");
+export function middleware(req) {
+  const sessionToken =
+    req.cookies.get("next-auth.session-token") ||
+    req.cookies.get("__Secure-next-auth.session-token");
 
-  if (isBoardRoute && !isLoggedIn) {
+  const isBoardRoute = req.nextUrl.pathname.startsWith("/board");
+  const isDashboard = req.nextUrl.pathname.startsWith("/dashboard");
+
+  if ((isBoardRoute || isDashboard) && !sessionToken) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 
   return NextResponse.next();
-});
+}
 
 export const config = {
-  matcher: ["/board/:path*"],
+  matcher: ["/board/:path*", "/dashboard/:path*"],
 };
