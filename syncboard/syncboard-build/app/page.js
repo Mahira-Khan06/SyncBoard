@@ -39,7 +39,7 @@ export default async function Home() {
             style={{ color: "hsl(215 16% 57%)" }}
           >
             Real-time Kanban where every drag, edit, and move is broadcast to
-            your whole team — instantly.
+            your whole team.
           </p>
         </div>
 
@@ -105,7 +105,7 @@ export default async function Home() {
         </div>
 
         <p className="text-xs" style={{ color: "hsl(215 16% 40%)" }}>
-          Built to showcase real-time engineering for MAANG interviews
+          Built to showcase real-time engineering
         </p>
       </div>
     </main>
