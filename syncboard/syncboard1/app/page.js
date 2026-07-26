@@ -8,17 +8,16 @@ export default function Home() {
       }}
     >
       <div className="w-full max-w-md space-y-8 text-center">
-        {/* Live badge */}
         <div className="space-y-3">
           <div
-            className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs border"
             style={{
               borderColor: "hsl(263 70% 50% / 0.3)",
               background: "hsl(263 70% 50% / 0.1)",
               color: "hsl(263 70% 75%)",
             }}
           >
-            <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-green-400" />
+            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse inline-block" />
             Live collaboration enabled
           </div>
 
@@ -39,32 +38,30 @@ export default function Home() {
           </p>
         </div>
 
-        {/* Feature pills */}
-        <div className="flex flex-wrap justify-center gap-2">
+        <div className="flex flex-wrap gap-2 justify-center">
           {[
             "Live presence",
             "Optimistic UI",
             "Race condition safe",
             "WIP limits",
             "Activity log",
-          ].map((feature) => (
+          ].map((f) => (
             <span
-              key={feature}
-              className="rounded-full px-3 py-1 text-xs"
+              key={f}
+              className="px-3 py-1 rounded-full text-xs"
               style={{
                 background: "hsl(222 47% 11%)",
                 color: "hsl(215 16% 57%)",
                 border: "1px solid hsl(216 34% 17%)",
               }}
             >
-              {feature}
+              {f}
             </span>
           ))}
         </div>
 
-        {/* Auth Card */}
         <div
-          className="space-y-3 rounded-xl p-6"
+          className="rounded-xl p-6 space-y-3"
           style={{
             background: "hsl(224 71% 6%)",
             border: "1px solid hsl(216 34% 17%)",
@@ -79,7 +76,7 @@ export default function Home() {
 
           <a
             href="/api/auth/signin?callbackUrl=/dashboard"
-            className="flex w-full items-center justify-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
+            className="flex items-center justify-center gap-3 w-full px-4 py-2.5 rounded-lg text-sm font-medium transition-opacity hover:opacity-90"
             style={{
               background: "hsl(213 31% 91%)",
               color: "hsl(224 71% 4%)",
@@ -91,7 +88,7 @@ export default function Home() {
 
           <a
             href="/api/auth/signin?callbackUrl=/dashboard"
-            className="flex w-full items-center justify-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
+            className="flex items-center justify-center gap-3 w-full px-4 py-2.5 rounded-lg text-sm font-medium transition-opacity hover:opacity-90"
             style={{
               background: "hsl(222 47% 11%)",
               color: "hsl(213 31% 91%)",

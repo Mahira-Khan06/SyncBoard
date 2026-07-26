@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { getSession } from "@/lib/getSession";
 import { connectDB } from "@/lib/db";
 import Board from "@/models/Board";
 import Column from "@/models/Column";
 import Card from "@/models/Card";
 
 export async function GET(request, { params }) {
-  const session = await auth();
+  const session = await getSession(request);
   if (!session?.user?.id) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -53,7 +53,7 @@ export async function GET(request, { params }) {
 }
 
 export async function DELETE(request, { params }) {
-  const session = await auth();
+  const session = await getSession(request);
   if (!session?.user?.id) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
