@@ -16,8 +16,10 @@ export const { auth, handlers, signIn, signOut } = NextAuth({
 
   secret: process.env.NEXTAUTH_SECRET,
 
-  pages: {
-    signIn: "/",
-    error: "/",
+  callbacks: {
+    async redirect({ url, baseUrl }) {
+      if (url.includes("/dashboard")) return url;
+      return `${baseUrl}/dashboard`;
+    },
   },
 });

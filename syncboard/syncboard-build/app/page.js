@@ -77,36 +77,30 @@ export default function Home() {
             Sign in to access your boards
           </p>
 
-          <form method="POST" action="/api/auth/signin/github">
-            <input type="hidden" name="csrfToken" value="" />
-            <button
-              type="submit"
-              className="flex items-center justify-center gap-3 w-full px-4 py-2.5 rounded-lg text-sm font-medium transition-opacity hover:opacity-90"
-              style={{
-                background: "hsl(213 31% 91%)",
-                color: "hsl(224 71% 4%)",
-              }}
-            >
-              <GithubIcon />
-              Continue with GitHub
-            </button>
-          </form>
+          <a
+            href="/api/auth/signin?callbackUrl=/dashboard"
+            className="flex w-full items-center justify-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
+            style={{
+              background: "hsl(213 31% 91%)",
+              color: "hsl(224 71% 4%)",
+            }}
+          >
+            <GithubIcon />
+            Continue with GitHub
+          </a>
 
-          <form method="POST" action="/api/auth/signin/google">
-            <input type="hidden" name="csrfToken" value="" />
-            <button
-              type="submit"
-              className="flex items-center justify-center gap-3 w-full px-4 py-2.5 rounded-lg text-sm font-medium transition-opacity hover:opacity-90"
-              style={{
-                background: "hsl(222 47% 11%)",
-                color: "hsl(213 31% 91%)",
-                border: "1px solid hsl(216 34% 17%)",
-              }}
-            >
-              <GoogleIcon />
-              Continue with Google
-            </button>
-          </form>
+          <a
+            href="/api/auth/signin?callbackUrl=/dashboard"
+            className="flex w-full items-center justify-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
+            style={{
+              background: "hsl(222 47% 11%)",
+              color: "hsl(213 31% 91%)",
+              border: "1px solid hsl(216 34% 17%)",
+            }}
+          >
+            <GoogleIcon />
+            Continue with Google
+          </a>
         </div>
 
         <p
