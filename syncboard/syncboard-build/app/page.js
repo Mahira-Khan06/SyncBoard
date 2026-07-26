@@ -1,11 +1,6 @@
 import Link from "next/link";
-import { auth } from "@/lib/auth";
-import { redirect } from "next/navigation";
 
-export default async function Home() {
-  const session = await auth();
-  if (session?.user) redirect("/dashboard");
-
+export default function Home() {
   return (
     <main
       className="flex min-h-screen flex-col items-center justify-center p-8"
@@ -18,22 +13,25 @@ export default async function Home() {
         {/* Live badge */}
         <div className="space-y-3">
           <div
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs border"
+            className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs"
             style={{
               borderColor: "hsl(263 70% 50% / 0.3)",
               background: "hsl(263 70% 50% / 0.1)",
               color: "hsl(263 70% 75%)",
             }}
           >
-            <span
-              className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse inline-block"
-            />
+            <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-green-400" />
             Live collaboration enabled
           </div>
 
-          <h1 className="text-6xl font-bold tracking-tight" style={{ color: "hsl(213 31% 91%)" }}>
-            Sync<span style={{ color: "hsl(263 70% 65%)" }}>Board</span>
+          <h1
+            className="text-6xl font-bold tracking-tight"
+            style={{ color: "hsl(213 31% 91%)" }}
+          >
+            Sync
+            <span style={{ color: "hsl(263 70% 65%)" }}>Board</span>
           </h1>
+
           <p
             className="text-base leading-relaxed"
             style={{ color: "hsl(215 16% 57%)" }}
@@ -44,43 +42,46 @@ export default async function Home() {
         </div>
 
         {/* Feature pills */}
-        <div className="flex flex-wrap gap-2 justify-center">
+        <div className="flex flex-wrap justify-center gap-2">
           {[
             "Live presence",
             "Optimistic UI",
             "Race condition safe",
             "WIP limits",
             "Activity log",
-          ].map((f) => (
+          ].map((feature) => (
             <span
-              key={f}
-              className="px-3 py-1 rounded-full text-xs"
+              key={feature}
+              className="rounded-full px-3 py-1 text-xs"
               style={{
                 background: "hsl(222 47% 11%)",
                 color: "hsl(215 16% 57%)",
                 border: "1px solid hsl(216 34% 17%)",
               }}
             >
-              {f}
+              {feature}
             </span>
           ))}
         </div>
 
-        {/* Auth card */}
+        {/* Auth Card */}
         <div
-          className="rounded-xl p-6 space-y-3"
+          className="space-y-3 rounded-xl p-6"
           style={{
             background: "hsl(224 71% 6%)",
             border: "1px solid hsl(216 34% 17%)",
           }}
         >
-          <p className="text-sm" style={{ color: "hsl(215 16% 57%)" }}>
+          <p
+            className="text-sm"
+            style={{ color: "hsl(215 16% 57%)" }}
+          >
             Sign in to access your boards
           </p>
 
           <Link
             href="/api/auth/signin/github"
-            className="flex items-center justify-center gap-3 w-full px-4 py-2.5 rounded-lg text-sm font-medium transition-opacity hover:opacity-90"
+            className="flex w-full items-center justify-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
             style={{
               background: "hsl(213 31% 91%)",
               color: "hsl(224 71% 4%)",
@@ -92,7 +93,7 @@ export default async function Home() {
 
           <Link
             href="/api/auth/signin/google"
-            className="flex items-center justify-center gap-3 w-full px-4 py-2.5 rounded-lg text-sm font-medium transition-opacity hover:opacity-90"
+            className="flex w-full items-center justify-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
             style={{
               background: "hsl(222 47% 11%)",
               color: "hsl(213 31% 91%)",
@@ -104,7 +105,10 @@ export default async function Home() {
           </Link>
         </div>
 
-        <p className="text-xs" style={{ color: "hsl(215 16% 40%)" }}>
+        <p
+          className="text-xs"
+          style={{ color: "hsl(215 16% 40%)" }}
+        >
           Built to showcase real-time engineering
         </p>
       </div>
