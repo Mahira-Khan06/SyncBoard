@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { getSession } from "@/lib/getSession";
 import { connectDB } from "@/lib/db";
 import Column from "@/models/Column";
 import Board from "@/models/Board";
 
 export async function POST(request) {
-  const session = await auth();
+  const session = await getSession(request);
   if (!session?.user?.id) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
