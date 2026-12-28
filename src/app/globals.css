@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --oat: #dcd4c5;
-  --porcelain: #ece4db;
-  --peony: #e8c5c0;
-  --rosewood: #c4a69b;
-  --stone: #b8ab9c;
-  --parchment: #cfc8be;
-  --olive: #bab8a2;
-  --clay: #c26d53;
-  --eucalyptus: #a3ae9a;
-  --haze: #8fa1b2;
+  --oat: #e4d5c3;
+  --porcelain: #eee1cf;
+  --peony: #dfbcb1;
+  --rosewood: #895c47;
+  --stone: #a87c62;
+  --parchment: #c5a58b;
+  --olive: #b58c6d;
+  --clay: #552228;
+  --eucalyptus: #94623b;
+  --haze: #593c33;
 
   --background: var(--oat);
-  --surface: #fbf8f2;
+  --surface: #f6edd2;
   --column: var(--porcelain);
-  --border: #ddd2c5;
-  --foreground: #4a3b34;
-  --muted: #8a776c;
-  --primary: var(--clay);
-  --primary-foreground: #fff8f2;
-  --danger: #a8483a;
+  --border: #c9ad96;
+  --foreground: #260b08;
+  --muted: #705044;
+  --primary: #440200;
+  --primary-foreground: #f6edd2;
+  --danger: #842d28;
 }
 
 @theme inline {
