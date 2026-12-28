@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/*
+  SyncBoard palette (from the mood-board):
+  Oat Milk #F7F1E6 · Porcelain Blush #ECE4DB · Peony Blush #E8C5C0
+  Rosewood Dust #C4A69B · Stone Linen #B8AB9C · Warm Parchment #CFC8BE
+  Olive Mist #BAB8A2 · Canyon Clay #C26D53 · Eucalyptus Mist #A3AE9A
+  Coastal Haze #8FA1B2
+*/
+:root {
+  --oat: #f7f1e6;
+  --porcelain: #ece4db;
+  --peony: #e8c5c0;
+  --rosewood: #c4a69b;
+  --stone: #b8ab9c;
+  --parchment: #cfc8be;
+  --olive: #bab8a2;
+  --clay: #c26d53;
+  --eucalyptus: #a3ae9a;
+  --haze: #8fa1b2;
+
+  --background: var(--oat);
+  --surface: #fbf8f2;
+  --column: var(--porcelain);
+  --border: #ddd2c5;
+  --foreground: #4a3b34;
+  --muted: #8a776c;
+  --primary: var(--clay);
+  --primary-foreground: #fff8f2;
+  --danger: #a8483a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-column: var(--column);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-danger: var(--danger);
+  --color-oat: var(--oat);
+  --color-porcelain: var(--porcelain);
+  --color-peony: var(--peony);
+  --color-rosewood: var(--rosewood);
+  --color-stone: var(--stone);
+  --color-parchment: var(--parchment);
+  --color-olive: var(--olive);
+  --color-clay: var(--clay);
+  --color-eucalyptus: var(--eucalyptus);
+  --color-haze: var(--haze);
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--haze);
+  outline-offset: 2px;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(143 161 178 / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(143 161 178 / 0);
+  }
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--stone) transparent;
+}
