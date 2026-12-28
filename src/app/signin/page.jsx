@@ -85,7 +85,7 @@ export default async function SignInPage({ searchParams }) {
             </label>
             <label className="block text-sm font-medium">
               E-mail
-              <Input name="email" type="email" required placeholder="ana@example.com" className="mt-1" autoComplete="email" />
+              <Input name="email" type="email" required placeholder="mahi@example.com" className="mt-1" autoComplete="email" />
             </label>
             <Button type="submit" size="lg" className="w-full justify-center">
               Continue
