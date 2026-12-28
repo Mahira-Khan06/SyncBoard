@@ -2,8 +2,8 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 
 export const metadata = {
-  title: "SyncBoard — real-time collaborative Kanban",
-  description: "A calm, real-time Kanban board: live presence, card locks and conflict-safe moves.",
+  title: "SyncBoard - Collaborative Kanban Board",
+  description: "Organise tasks, track progress and work together on shared boards in real time",
 };
 
 export const viewport = { themeColor: "#F7F1E6" };

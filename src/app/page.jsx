@@ -10,8 +10,8 @@ export default async function Home() {
 
   const features = [
     { icon: Users, title: "Live presence", text: "See who is on the board, right now." },
-    { icon: Lock, title: "Card locks", text: "“Ana is moving this…” — no more clashing drags." },
-    { icon: RefreshCw, title: "Optimistic UI", text: "Moves feel instant and snap back safely if the server says no." },
+    { icon: Lock, title: "Card locks", text: "“Mahi is moving this…” — no more clashing drags." },
+    { icon: RefreshCw, title: "Smart locking", text: "Avoid moving the same card at the same time." },
     { icon: ShieldCheck, title: "Conflict-safe", text: "Versioned writes: the loser of a race gets a clear 409, never silent data loss." },
   ];
 
@@ -33,8 +33,7 @@ export default async function Home() {
             Move work forward, <span className="text-clay">together</span>, in real time.
           </h1>
           <p className="mt-4 max-w-md text-lg text-muted">
-            Every card move, edit and new task shows up for everyone else instantly, with no refresh and no overwritten work.
-          </p>
+            See what’s being worked on, what’s next, and what’s already done.          </p>
           <Link href="/signin" className="mt-8 inline-flex h-12 items-center rounded-xl bg-primary px-6 font-medium text-primary-foreground shadow hover:bg-[#ad5d45]">
             Get started
           </Link>
@@ -55,7 +54,7 @@ export default async function Home() {
                       {t}
                       {name === "In progress" && i === 0 && (
                         <span className="mt-1 block rounded-md bg-haze/40 px-1.5 py-0.5 text-[10px] font-semibold text-[#33454f]">
-                          Ana is moving this…
+                          Mahira is moving this…
                         </span>
                       )}
                     </div>

@@ -1,14 +1,7 @@
 @import "tailwindcss";
 
-/*
-  SyncBoard palette (from the mood-board):
-  Oat Milk #F7F1E6 · Porcelain Blush #ECE4DB · Peony Blush #E8C5C0
-  Rosewood Dust #C4A69B · Stone Linen #B8AB9C · Warm Parchment #CFC8BE
-  Olive Mist #BAB8A2 · Canyon Clay #C26D53 · Eucalyptus Mist #A3AE9A
-  Coastal Haze #8FA1B2
-*/
 :root {
-  --oat: #f7f1e6;
+  --oat: #dcd4c5;
   --porcelain: #ece4db;
   --peony: #e8c5c0;
   --rosewood: #c4a69b;

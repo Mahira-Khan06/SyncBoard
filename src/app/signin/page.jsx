@@ -81,7 +81,7 @@ export default async function SignInPage({ searchParams }) {
             <input type="hidden" name="callbackUrl" value={callbackUrl} />
             <label className="block text-sm font-medium">
               Your name
-              <Input name="name" required maxLength={60} placeholder="Ana Rivera" className="mt-1" autoComplete="name" />
+              <Input name="name" required maxLength={60} placeholder="Mahira Khan" className="mt-1" autoComplete="name" />
             </label>
             <label className="block text-sm font-medium">
               E-mail
@@ -91,7 +91,7 @@ export default async function SignInPage({ searchParams }) {
               Continue
             </Button>
             <p className="text-center text-xs text-muted">
-              Demo sign-in (no password) — shown because no GitHub/Google keys are configured. Use two different
+              Demo sign-in (no password). Use two different
               browsers/e-mails to try collaboration.
             </p>
           </form>
